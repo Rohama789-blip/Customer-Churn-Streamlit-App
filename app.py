@@ -7,8 +7,25 @@ model = joblib.load("model.joblib")
 
 st.set_page_config(page_title="Customer Churn Prediction", page_icon="📊")
 
-st.title("Customer Churn Prediction")
-st.write("Enter customer information below and click Predict.")
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+html,body,[class*="css"]{font-family:'DM Sans',sans-serif}
+.stApp{background:radial-gradient(ellipse at 85% 0%,rgba(15,159,131,.13),transparent 34%),var(--background-color)}
+.block-container{max-width:1180px;padding-top:2.2rem;padding-bottom:3rem}
+.hero{padding:30px 32px;border:1px solid rgba(67,198,165,.25);border-radius:22px;background:linear-gradient(120deg,rgba(15,159,131,.18),rgba(15,159,131,.035));margin-bottom:24px}
+.hero small{color:#43c6a5;font-weight:800;letter-spacing:2px}
+.hero h1{font-family:Manrope,sans-serif;font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1.5px;margin:8px 0}
+.hero p{color:var(--secondary-text-color);font-size:14px;margin:0}
+div[data-testid="stVerticalBlockBorderWrapper"]{border-radius:16px}
+div.stButton>button{border-radius:10px;min-height:44px;font-weight:700}
+div[data-testid="stFormSubmitButton"] button{border-radius:10px;min-height:48px;font-weight:800}
+div[data-testid="stSelectbox"],div[data-testid="stNumberInput"]{padding:3px 0}
+</style>
+<div class="hero"><small>CUSTOMER ANALYTICS · CHURN RISK</small><h1>Understand the signals behind customer churn.</h1><p>Build a customer profile and use the trained Logistic Regression model to assess whether the customer is likely to leave.</p></div>
+""", unsafe_allow_html=True)
+st.markdown("### Customer profile")
+st.caption("Complete the customer, service and billing details, then run the churn assessment.")
 
 # Input Fields
 gender = st.selectbox("Gender", ["Female", "Male"])
