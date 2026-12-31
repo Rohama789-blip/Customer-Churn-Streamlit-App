@@ -308,7 +308,7 @@ if page == "Overview":
     left, right = st.columns([1.25, 0.75], gap="large")
     with left:
         st.markdown('<div class="section-kicker">WORKFLOW</div>', unsafe_allow_html=True)
-        st.markdown("## From customer profile to churn signal")
+        st.markdown("## Assessment workflow")
         panel("01 · Customer profile", "Provide demographic, subscription, contract and billing attributes for the customer under review.")
         panel("02 · Model inference", "The saved Logistic Regression estimator processes the 19 encoded input variables.")
         panel("03 · Review classification", "Review the predicted churn class and the estimated probability, when the estimator provides probability output.")
@@ -321,13 +321,13 @@ if page == "Overview":
     st.markdown("")
     col1, col2 = st.columns([1, 1])
     with col1:
-        st.markdown("### Explore the workspace")
+        st.markdown("### Workspace")
         st.write("Run an individual assessment or review the model specification and reported performance.")
         if st.button("Open customer predictor →", type="primary", use_container_width=True):
             st.session_state["nav_override"] = "Predict Customer"
             st.rerun()
     with col2:
-        st.markdown("### Built for clarity")
+        st.markdown("### Interface structure")
         st.write("Customer attributes are organized by domain, with model output presented separately from input data.")
 
 
@@ -444,12 +444,12 @@ elif page == "Predict Customer":
             st.markdown('<div class="section-kicker">ASSESSMENT RESULT</div>', unsafe_allow_html=True)
             if churn:
                 st.markdown(
-                    '<div class="result result-risk"><span class="pill" style="background:rgba(248,113,113,.14);color:#F87171">ELEVATED CHURN SIGNAL</span><h2 style="margin:12px 0 5px">Customer is likely to churn</h2><p>The model classified this customer in the churn class. Consider reviewing their service experience and retention needs.</p></div>',
+                    '<div class="result result-risk"><span class="pill" style="background:rgba(248,113,113,.14);color:#F87171">ELEVATED CHURN SIGNAL</span><h2 style="margin:12px 0 5px">Churn classification: positive</h2><p>The estimator assigned this profile to the churn class. Review the account for potential service or retention interventions.</p></div>',
                     unsafe_allow_html=True,
                 )
             else:
                 st.markdown(
-                    '<div class="result result-safe"><span class="pill">LOWER CHURN SIGNAL</span><h2 style="margin:12px 0 5px">Customer is not likely to churn</h2><p>The model classified this customer in the non-churn class. Continue monitoring the customer relationship.</p></div>',
+                    '<div class="result result-safe"><span class="pill">LOWER CHURN SIGNAL</span><h2 style="margin:12px 0 5px">Churn classification: negative</h2><p>The estimator assigned this profile to the non-churn class. Continue monitoring the account through standard retention processes.</p></div>',
                     unsafe_allow_html=True,
                 )
             if probability is not None:
@@ -483,7 +483,7 @@ elif page == "Model Insights":
     with c:
         metric("FEATURES", "19", "Encoded input variables")
 
-    st.markdown("## How the model works")
+    st.markdown("## Model methodology")
     x, y = st.columns(2, gap="large")
     with x:
         panel("Input layer", "The input schema contains demographic, subscription, contract, payment and billing attributes.")
