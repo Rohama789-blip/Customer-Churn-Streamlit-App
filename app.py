@@ -124,17 +124,12 @@ st.markdown(
         font-weight:800; text-transform:uppercase;
     }}
     .hero {{
-        position:relative; overflow:hidden; padding:34px 36px;
-        border:1px solid rgba(53,208,176,.22); border-radius:24px;
-        background:linear-gradient(115deg,rgba(53,208,176,.14),rgba(107,140,255,.08) 58%,var(--surface));
+        position:relative; overflow:hidden; padding:32px 34px;
+        border:1px solid var(--line); border-radius:18px;
+        background:linear-gradient(115deg,rgba(53,208,176,.09),var(--surface) 72%);
         margin: 4px 0 25px;
     }}
-    .hero:after {{
-        content:' '; position:absolute; width:230px;height:230px;
-        right:-65px;top:-110px;border-radius:50%;
-        border:1px solid rgba(53,208,176,.18);
-        box-shadow:0 0 0 28px rgba(53,208,176,.025),0 0 0 58px rgba(107,140,255,.025);
-    }}
+    .hero:after {{ display:none; }}
     .hero h1 {{font-size:clamp(28px,4vw,43px);line-height:1.12;margin:9px 0 10px;max-width:760px}}
     .hero p {{font-size:14px;max-width:720px;margin:0;line-height:1.7}}
     .section-kicker {{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#35D0B0;font-weight:800}}
@@ -147,10 +142,10 @@ st.markdown(
     .metric-note {{font-size:11px;color:var(--muted)}}
     .panel {{
         background:var(--surface); border:1px solid var(--line);
-        border-radius:18px; padding:22px 23px; margin:10px 0;
+        border-radius:13px; padding:19px 20px; margin:9px 0;
     }}
-    .panel-title {{font-family:Manrope,sans-serif;font-size:17px;font-weight:800;color:var(--ink);margin-bottom:5px}}
-    .panel-copy {{font-size:13px;color:var(--muted);line-height:1.65}}
+    .panel-title {{font-family:Manrope,sans-serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:5px}}
+    .panel-copy {{font-size:13px;color:var(--muted);line-height:1.6}}
     .pill {{
         display:inline-block; padding:5px 10px; border-radius:99px;
         background:rgba(53,208,176,.12); color:#35D0B0;
@@ -174,8 +169,43 @@ st.markdown(
     div[data-testid="stNumberInput"] input {{
         background:var(--input-bg); border-color:var(--line); border-radius:10px;
     }}
-    div[data-testid="stVerticalBlockBorderWrapper"] {{
-        border-color:var(--line); border-radius:16px;
+    /* Avoid persistent outlines and scroll-frame effects around Streamlit containers. */
+    [data-testid="stVerticalBlockBorderWrapper"] {{
+        border-color: transparent !important;
+        box-shadow: none !important;
+    }}
+    [data-testid="stAppViewContainer"] {{
+        border: 0 !important;
+        box-shadow: none !important;
+    }}
+    [data-testid="stHeader"] {{
+        border-bottom: 0 !important;
+        box-shadow: none !important;
+    }}
+    [data-testid="stSidebar"] {{
+        box-shadow: none !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div {{
+        gap: 5px;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {{
+        border-radius: 9px;
+        padding: 5px 8px;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
+        background: var(--surface-2);
+    }}
+    .theme-toggle button {{
+        width: 42px !important;
+        min-width: 42px !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        padding: 0 !important;
+        border-radius: 10px !important;
+        font-size: 17px !important;
+        background: var(--surface-2) !important;
+        border: 1px solid var(--line) !important;
+        color: var(--ink) !important;
     }}
     hr {{border-color:var(--line);}}
     .footer {{text-align:center;color:var(--muted);font-size:11px;padding:22px 0 4px}}
@@ -215,14 +245,15 @@ with st.sidebar:
         }[x],
     )
     st.divider()
-    st.markdown('<div class="section-kicker">APPEARANCE</div>', unsafe_allow_html=True)
-    st.session_state.churn_theme = st.selectbox(
-        "Theme", ["Dark", "Light"], index=0 if theme == "Dark" else 1,
-        label_visibility="collapsed",
-    )
+    st.markdown('<div class="section-kicker">DISPLAY</div>', unsafe_allow_html=True)
+    st.markdown('<div class="theme-toggle">', unsafe_allow_html=True)
+    if st.button("☀" if dark else "☾", help="Switch to light theme" if dark else "Switch to dark theme"):
+        st.session_state.churn_theme = "Light" if dark else "Dark"
+        st.rerun()
+    st.markdown('</div>', unsafe_allow_html=True)
     st.divider()
     st.caption("TELCO CUSTOMER CHURN")
-    st.caption("Machine learning · Logistic Regression")
+    st.caption("Logistic Regression · Classification")
     st.markdown(
         '<div class="footer">CHURNIQ · CUSTOMER ANALYTICS</div>',
         unsafe_allow_html=True,
@@ -259,8 +290,8 @@ def panel(title, copy, badge=None):
 if page == "Overview":
     hero(
         "CUSTOMER ANALYTICS  /  CHURN RISK",
-        "See churn before it becomes a lost customer.",
-        "A focused customer intelligence workspace to assess telecom churn risk using a trained Logistic Regression model.",
+        "Customer churn risk, assessed with machine learning.",
+        "Evaluate customer profiles using a trained Logistic Regression classifier and structured subscription and billing data.",
     )
 
     a, b, c, d = st.columns(4)
@@ -278,26 +309,26 @@ if page == "Overview":
     with left:
         st.markdown('<div class="section-kicker">WORKFLOW</div>', unsafe_allow_html=True)
         st.markdown("## From customer profile to churn signal")
-        panel("01 · Build a customer profile", "Enter customer demographics, subscription services, contract details and billing information.")
-        panel("02 · Run the prediction", "The saved Logistic Regression model evaluates the 19 encoded input features.")
-        panel("03 · Review the result", "See whether the model classifies the customer as likely to churn. A probability is shown when the model supports it.")
+        panel("01 · Customer profile", "Provide demographic, subscription, contract and billing attributes for the customer under review.")
+        panel("02 · Model inference", "The saved Logistic Regression estimator processes the 19 encoded input variables.")
+        panel("03 · Review classification", "Review the predicted churn class and the estimated probability, when the estimator provides probability output.")
     with right:
         st.markdown('<div class="section-kicker">MODEL SNAPSHOT</div>', unsafe_allow_html=True)
-        panel("Logistic Regression", "A supervised classification model trained for telecom customer churn prediction.", "CURRENT MODEL")
-        panel("Telco Customer Churn", "The application uses customer profile, service, contract and payment attributes from the Telco Customer Churn dataset.")
-        panel("Decision support", "Use the prediction as a signal for further review and customer-retention planning, not as a guarantee of future behaviour.")
+        panel("Logistic Regression", "Supervised binary classifier used to estimate telecom customer churn.", "CURRENT MODEL")
+        panel("Telco Customer Churn", "The model input includes customer demographics, subscribed services, contract details and payment attributes.")
+        panel("Decision support", "Use the classification as one input to retention analysis. It is not a definitive forecast of customer behaviour.")
 
     st.markdown("")
     col1, col2 = st.columns([1, 1])
     with col1:
         st.markdown("### Explore the workspace")
-        st.write("Start with a single-customer assessment or review the model information.")
+        st.write("Run an individual assessment or review the model specification and reported performance.")
         if st.button("Open customer predictor →", type="primary", use_container_width=True):
             st.session_state["nav_override"] = "Predict Customer"
             st.rerun()
     with col2:
         st.markdown("### Built for clarity")
-        st.write("A streamlined interface keeps customer attributes grouped into logical sections and makes the model output easy to interpret.")
+        st.write("Customer attributes are organized by domain, with model output presented separately from input data.")
 
 
 # ---------------------------------------------------------------------
@@ -306,13 +337,13 @@ if page == "Overview":
 elif page == "Predict Customer":
     hero(
         "PREDICTION WORKSPACE  /  CUSTOMER PROFILE",
-        "Assess an individual customer.",
-        "Complete the profile below. The trained model will classify the customer using the same feature encoding used by the original application.",
+        "Individual customer assessment",
+        "Enter the customer's profile, service configuration and billing details. The application applies the existing feature mappings before inference.",
     )
 
     with st.form("customer_churn_form"):
         st.markdown("### 01 · Customer information")
-        st.caption("Basic demographic and household details.")
+        st.caption("Demographic and household attributes.")
         c1, c2, c3, c4 = st.columns(4)
         with c1:
             gender = st.selectbox("Gender", ["Female", "Male"])
@@ -325,7 +356,7 @@ elif page == "Predict Customer":
 
         st.divider()
         st.markdown("### 02 · Subscription & services")
-        st.caption("Current telecom services and add-ons.")
+        st.caption("Subscribed connectivity and supplementary services.")
         c1, c2, c3 = st.columns(3)
         with c1:
             tenure = st.number_input("Tenure (months)", min_value=0, max_value=100, value=12, step=1)
@@ -343,7 +374,7 @@ elif page == "Predict Customer":
 
         st.divider()
         st.markdown("### 03 · Contract & billing")
-        st.caption("Contract commitment and payment profile.")
+        st.caption("Contract terms and billing configuration.")
         c1, c2, c3 = st.columns(3)
         with c1:
             contract = st.selectbox("Contract", ["Month-to-month", "One year", "Two year"])
@@ -360,7 +391,7 @@ elif page == "Predict Customer":
         with c2:
             total = st.number_input("Total charges", min_value=0.0, value=1000.0, step=10.0, format="%.2f")
 
-        submitted = st.form_submit_button("Run churn assessment  →", type="primary", use_container_width=True)
+        submitted = st.form_submit_button("Run assessment", type="primary", use_container_width=True)
 
     if submitted:
         # Preserve the original application's categorical encoding exactly.
@@ -429,7 +460,7 @@ elif page == "Predict Customer":
                 st.caption("The saved model does not expose probability estimates; only the predicted class is available.")
             with st.expander("Review encoded model input"):
                 st.dataframe(input_data, use_container_width=True, hide_index=True)
-            st.caption("Model predictions are estimates and should be considered alongside customer context.")
+            st.caption("Predictions are estimates and should be interpreted alongside operational context and other customer information.")
         except Exception as exc:
             st.error("The model could not complete this assessment.")
             st.exception(exc)
@@ -441,8 +472,8 @@ elif page == "Predict Customer":
 elif page == "Model Insights":
     hero(
         "MODEL INFORMATION  /  PERFORMANCE",
-        "Understand the model behind the score.",
-        "A transparent overview of the model type, evaluation result and information supplied to the classifier.",
+        "Model specification and performance",
+        "Summary of the estimator, documented evaluation metric and input variables used for inference.",
     )
     a, b, c = st.columns(3)
     with a:
@@ -455,11 +486,11 @@ elif page == "Model Insights":
     st.markdown("## How the model works")
     x, y = st.columns(2, gap="large")
     with x:
-        panel("Input layer", "The application collects customer demographics, service subscriptions, contract type, payment method and billing amounts.")
-        panel("Feature preparation", "Categorical fields are mapped to integer values using the original application's fixed category mappings before inference.")
+        panel("Input layer", "The input schema contains demographic, subscription, contract, payment and billing attributes.")
+        panel("Feature preparation", "Categorical variables are converted using the fixed mappings implemented in the original application.")
     with y:
-        panel("Classifier", "The saved Logistic Regression estimator produces a binary churn prediction.")
-        panel("Output", "The app displays the predicted class and, when predict_proba is available, the model's estimated churn probability.")
+        panel("Classifier", "The persisted Logistic Regression estimator returns a binary class prediction.")
+        panel("Output", "The interface displays the predicted class and, when supported by the estimator, the estimated churn probability.")
 
     st.markdown("## Input feature groups")
     feature_groups = {
@@ -483,12 +514,12 @@ elif page == "Model Insights":
 else:
     hero(
         "ABOUT THE PROJECT  /  CUSTOMER RETENTION",
-        "A practical machine learning application for churn analysis.",
-        "Customer Churn Prediction demonstrates how a trained classification model can be packaged into an interactive decision-support experience.",
+        "Telecom customer churn classification",
+        "This application provides an interface to a trained classification model for individual telecom customer churn assessment.",
     )
     st.markdown("## Project overview")
     st.write(
-        "This application uses the Telco Customer Churn dataset and a saved Logistic Regression model to estimate whether an individual telecom customer is likely to leave."
+        "The application uses the Telco Customer Churn dataset and a persisted Logistic Regression model to classify individual customer profiles."
     )
     st.markdown("## Technology stack")
     tech = st.columns(4)
@@ -505,6 +536,6 @@ else:
         "- [Live application](https://customer-churn-predictor-r789.streamlit.app)\n"
         "- Dataset: Telco Customer Churn"
     )
-    st.caption("The application is intended for educational and decision-support use. It should not be treated as a definitive prediction of an individual customer's future behaviour.")
+    st.caption("For analytical and decision-support purposes. Model output should not be interpreted as a definitive prediction of an individual customer's future behaviour.")
 
 st.markdown('<div class="footer">CHURNIQ · TELECOM CUSTOMER CHURN INTELLIGENCE</div>', unsafe_allow_html=True)
