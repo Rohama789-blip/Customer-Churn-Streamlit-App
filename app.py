@@ -33,28 +33,14 @@ except Exception as exc:
 # ---------------------------------------------------------------------
 # Theme and visual system
 # ---------------------------------------------------------------------
-if "churn_theme" not in st.session_state:
-    st.session_state.churn_theme = "Dark"
-
-theme = st.session_state.churn_theme
-dark = theme == "Dark"
-
-if dark:
-    bg = "#080D18"
-    surface = "#101827"
-    surface2 = "#151F31"
-    ink = "#F3F6FC"
-    muted = "#9AA8BC"
-    border = "rgba(148, 163, 184, .16)"
-    input_bg = "#111C2C"
-else:
-    bg = "#F4F7FB"
-    surface = "#FFFFFF"
-    surface2 = "#F0F4F9"
-    ink = "#172235"
-    muted = "#65748A"
-    border = "rgba(30, 50, 80, .13)"
-    input_bg = "#FFFFFF"
+# Dark theme is the only supported appearance.
+bg = "#080D18"
+surface = "#101827"
+surface2 = "#151F31"
+ink = "#F3F6FC"
+muted = "#9AA8BC"
+border = "rgba(148, 163, 184, .16)"
+input_bg = "#111C2C"
 
 st.markdown(
     f"""
@@ -245,12 +231,6 @@ with st.sidebar:
         }[x],
     )
     st.divider()
-    st.markdown('<div class="section-kicker">DISPLAY</div>', unsafe_allow_html=True)
-    st.markdown('<div class="theme-toggle">', unsafe_allow_html=True)
-    if st.button("☀" if dark else "☾", help="Switch to light theme" if dark else "Switch to dark theme"):
-        st.session_state.churn_theme = "Light" if dark else "Dark"
-        st.rerun()
-    st.markdown('</div>', unsafe_allow_html=True)
     st.divider()
     st.caption("TELCO CUSTOMER CHURN")
     st.caption("Logistic Regression · Classification")
