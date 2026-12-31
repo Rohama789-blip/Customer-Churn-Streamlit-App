@@ -188,6 +188,9 @@ st.markdown(
 # ---------------------------------------------------------------------
 # Sidebar navigation
 # ---------------------------------------------------------------------
+if "nav_override" in st.session_state:
+    st.session_state["page_nav"] = st.session_state.pop("nav_override")
+
 with st.sidebar:
     st.markdown(
         """
@@ -203,6 +206,7 @@ with st.sidebar:
         "Navigation",
         ["Overview", "Predict Customer", "Model Insights", "About"],
         label_visibility="collapsed",
+        key="page_nav",
         format_func=lambda x: {
             "Overview": "⌂   Overview",
             "Predict Customer": "◈   Predict customer",
